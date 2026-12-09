@@ -11,7 +11,7 @@ Entry for the [make.fun bounty](https://make.fun/bounty/u-hamsyh-0-1-knapsack-bl
 Every case meets at least one of four bounds, so the solver picks the cheapest exact method per case:
 
 1. **All fit** — if every usable item's total weight is at most `W`, the answer is the sum of their values.
-2. **DP over capacities** — when `n * W` is small; the inner loop runs on C-level `map(max, ...)` calls instead of Python-level loops.
+2. **DP over capacities** — when `n * W` is small; the inner loop is a single list comprehension over zipped slices instead of Python-level loops.
 3. **DP over values** — when `n * total value` is small; `dp[x]` is the least weight reaching value exactly `x`.
 4. **Meet in the middle** — when `n <= 30` and that beats both DPs; subsets are enumerated per half, pruned to a Pareto frontier, and combined with binary search.
 5. **Pareto-frontier DP** — an exact fallback that never fires on a case meeting one of the four bounds.
